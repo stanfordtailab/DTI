@@ -1,7 +1,7 @@
 
 
 https://github.com/user-attachments/assets/eda8cc82-5e8f-4a7f-9784-127158efe5f8
-
+https://stai.stanford.edu/dti-qc-sample/
 # Diffusion MRI Preprocessing Pipeline
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17503171.svg)](https://doi.org/10.5281/zenodo.17503171)
