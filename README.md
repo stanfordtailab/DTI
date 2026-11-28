@@ -265,18 +265,34 @@ Version: 1.0.0
 ---
 
 ### 2) Prepare subject list
-Create a text file named **`subject_list.txt`** with one subject ID per line, e.g.:
+Create a text file named **`subject_list.txt`** in the DTI repository directory, with one subject ID per line and no header or blank lines, e.g.:
 
-- sub-0001
-- sub-0002
-- sub-0003
-  
+```
+sub-0001
+sub-0002
+sub-0003
+```
+
+To keep the list elsewhere, set `SUBJECT_LIST` to its path when submitting (see below).
+
 ### 3) Run preprocessing
 
-Submit array jobs (replace N with the number of subjects in your list)
+`run_topup.slurm` runs **only step 1 (`b0_correction.py`)** as a SLURM array job, one task per subject: array task *k* processes line *k* of the subject list. The remaining steps are listed under *Pipeline order* below.
+
+Before submitting, set your cluster account and partition in the `#SBATCH --account` and `#SBATCH --partition` lines of `run_topup.slurm`. Submit from the DTI repository directory:
 
 ```bash
-sbatch --array=1-N run_b0_correction.sh
+cd /path/to/DTI
+SUBJECT_LIST="$PWD/subject_list.txt"   # or the path to your own list
+
+if [ ! -s "$SUBJECT_LIST" ]; then
+    echo "Error: subject list is missing or empty: $SUBJECT_LIST" >&2
+elif grep -n '^[[:space:]]*$' "$SUBJECT_LIST" >&2; then
+    echo "Error: blank or whitespace-only line(s) in $SUBJECT_LIST (line numbers above)" >&2
+else
+    N=$(awk 'END {print NR}' "$SUBJECT_LIST")
+    SUBJECT_LIST="$SUBJECT_LIST" sbatch --array=1-"$N" run_topup.slurm
+fi
 ```
 
 ### Pipeline order
