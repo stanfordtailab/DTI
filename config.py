@@ -26,7 +26,7 @@ import subprocess
 ###############################################################################
 #                         FSL Settings                                #
 ###############################################################################
-FSL_HOME = "/path/u/user/fsl"
+FSL_HOME = "/path/to/fsl"
 FSL_BIN = os.path.join(FSL_HOME,'share/fsl/bin')
 # FreeSurfer environment variables
 FSL_ENV = {
@@ -136,7 +136,7 @@ EDDY_CORRECTION_QC_SLICES = [17,40]
 #                         Registration to MNI                                 #
 ###############################################################################
 
-TEMPLATE_PATH = "/path/u/user/tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz"
+TEMPLATE_PATH = "/path/to/tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz"
 REG_MNI_MASK_INPUT_FOLDER = SKULL_STRIP_OUTPUT_FOLDER
 REG_MNI_MASK_NAMES = 'mask_bet_scan0_mask.nii.gz'
 REG_MNI_B0_INPUT_FOLDER = SKULL_STRIP_OUTPUT_FOLDER
