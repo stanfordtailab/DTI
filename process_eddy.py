@@ -35,7 +35,6 @@ import os
 import numpy as np
 import subprocess
 import sys
-import argparse
 import os
 import config
 import nibabel as nib
@@ -196,9 +195,11 @@ def run_eddy(subject_folder, correction_subject_folder, eddy_folder, blip_up_pat
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Eddy current and motion correction (FSL EDDY) for one subject.")
-    parser.add_argument("subject_id", help="Subject ID (subject folder name)")
-    subject_id = parser.parse_args().subject_id
+    if len(sys.argv) != 2:
+        print("Usage: python process_eddy.py <subject_id>")
+        sys.exit(1)
+    else:
+        subject_id = sys.argv[1]
 
 
     if not os.path.exists(EDDY_CORRECTION_FOLDER):

@@ -192,9 +192,11 @@ def merge(out_path_dwi_comb, reg_scan_names):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Align and merge multiple diffusion acquisitions (FSL FLIRT) for one subject.")
-    parser.add_argument("subject_id", help="Subject ID (subject folder name)")
-    subject_id = parser.parse_args().subject_id
+    if len(sys.argv) != 2:
+        print("Usage: python brain_extraction.py <subject_id>")
+        sys.exit(1)
+    else:
+        subject_id = sys.argv[1]
 
     if not os.path.exists(REG_WITHIN_OUTPUT_FOLDER):
         os.mkdir(REG_WITHIN_OUTPUT_FOLDER)
