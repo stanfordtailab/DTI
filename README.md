@@ -17,9 +17,15 @@ At present, the only distortion correction supported is **top-up correction**, w
 
 ---
 
+## Prerequisites
+
+- [FSL](https://fsl.fmrib.ox.ac.uk/fsl/)  
+- [ANTs](https://github.com/ANTsX/ANTs)  
+- [DIPY](https://docs.dipy.org/stable/user_guide/installation)  
+
 ## Requirements
 
-- **Python 3.12** and the package versions pinned in `requirements.txt`, including [DIPY](https://docs.dipy.org/stable/user_guide/installation): these are the versions the tests run against. Install with `pip install -r requirements.txt`.
+- **Python 3.12** and the package versions pinned in `requirements.txt`, including [DIPY](https://docs.dipy.org/stable/user_guide/installation): these are the versions the tests run against, taken from the Python environment bundled with FSL 6.0.7.16, plus DIPY. Install with `pip install -r requirements.txt`.
 - **Supplied by the user** (not included in this repository or its container):
   - [FSL](https://fsl.fmrib.ox.ac.uk/fsl/) 6.0.7.16 (`topup`, `eddy`, `bet`, `flirt`, `fslmerge`, `fslroi`)
   - **CUDA** and a GPU for `eddy_cuda10.2`, which `process_eddy.py` calls
@@ -28,7 +34,7 @@ At present, the only distortion correction supported is **top-up correction**, w
 
 ## Tests
 
-Smoke tests check that every script compiles, that the entry points print `--help`, and the session helpers in `utilities.py`. They need no imaging data and no external tools. `reg_within_fsl.py` gets only the syntax check.
+Smoke tests check that every script compiles, that `dti_qc.py` prints `--help`, and the session helpers in `utilities.py`. They need no imaging data and no external tools.
 
 ```bash
 pip install -r requirements.txt pytest==8.3.3
