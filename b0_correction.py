@@ -26,6 +26,7 @@ Version: 1.0.0
 
 import config
 import sys
+import argparse
 import os
 from config import (
     INPUT_DIR,
@@ -40,11 +41,9 @@ from utilities import get_sessions
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("Usage: python b0_correction.py <subject_id>")
-        sys.exit(1)
-    else:
-        subject_id = sys.argv[1]
+    parser = argparse.ArgumentParser(description="B0 field correction (FSL TOPUP) for one subject.")
+    parser.add_argument("subject_id", help="Subject ID (subject folder name)")
+    subject_id = parser.parse_args().subject_id
 
     if B0_CORRECTION is None:
         print("configured not to do b0 correction")

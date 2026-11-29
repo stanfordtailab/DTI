@@ -729,11 +729,9 @@ def analyze_registration_matrices(subject_dirs, derivatives_dir, modality, mni_t
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("Usage: python run_final_qc.py <subject_id>")
-        sys.exit(1)
-    else:
-        subject_id = sys.argv[1]
+    parser = argparse.ArgumentParser(description="Quality control of final diffusion outputs for one subject.")
+    parser.add_argument("subject_id", help="Subject ID (subject folder name)")
+    subject_id = parser.parse_args().subject_id
     os.makedirs(os.path.join(QC_DIR,subject_id),exist_ok=True)
 
     ## Check file existence

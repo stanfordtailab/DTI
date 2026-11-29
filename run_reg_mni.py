@@ -189,11 +189,9 @@ def rotate_bvecs(bvecs_path, output_bvecs_path, flirt_mat_path):
     np.savetxt(output_bvecs_path, rotated_bvecs, fmt="%.6f")
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("Usage: python run_reg_mni.py <subject_id>")
-        sys.exit(1)
-    else:
-        subject_id = sys.argv[1]
+    parser = argparse.ArgumentParser(description="Register diffusion images to MNI space (FSL FLIRT, rigid + affine) for one subject.")
+    parser.add_argument("subject_id", help="Subject ID (subject folder name)")
+    subject_id = parser.parse_args().subject_id
 
     os.makedirs(REG_MNI_OUTPUT_FOLDER,exist_ok=True)
 

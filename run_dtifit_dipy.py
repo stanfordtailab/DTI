@@ -168,11 +168,9 @@ def dtifit_qc_image(subject_name, out_path, image_series, slices_to_plot, suptit
     plt.close()
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("Usage: python run_dtifit_dipy.py <subject_id>")
-        sys.exit(1)
-    else:
-        subject_id = sys.argv[1]
+    parser = argparse.ArgumentParser(description="Fit the diffusion tensor model (DIPY) for one subject.")
+    parser.add_argument("subject_id", help="Subject ID (subject folder name)")
+    subject_id = parser.parse_args().subject_id
 
     os.makedirs(DTIFIT_OUT_FOLDER, exist_ok=True)
 
