@@ -17,11 +17,37 @@ At present, the only distortion correction supported is **top-up correction**, w
 
 ---
 
-## Prerequisites
+## Requirements
 
-- [FSL](https://fsl.fmrib.ox.ac.uk/fsl/)  
-- [ANTs](https://github.com/ANTsX/ANTs)  
-- [DIPY](https://docs.dipy.org/stable/user_guide/installation)  
+- **Python 3.12** and the package versions pinned in `requirements.txt`, including [DIPY](https://docs.dipy.org/stable/user_guide/installation): these are the versions the tests run against. Install with `pip install -r requirements.txt`.
+- **Supplied by the user** (not included in this repository or its container):
+  - [FSL](https://fsl.fmrib.ox.ac.uk/fsl/) 6.0.7.16 (`topup`, `eddy`, `bet`, `flirt`, `fslmerge`, `fslroi`)
+  - **CUDA** and a GPU for `eddy_cuda10.2`, which `process_eddy.py` calls
+  - **Slurm** for `run_topup.slurm` (batch processing of a subject list)
+- (Optional) `nilearn`: without it, `dti_qc.py` skips some visualizations
+
+## Tests
+
+Smoke tests check that every script compiles, that the entry points print `--help`, and the session helpers in `utilities.py`. They need no imaging data and no external tools. `reg_within_fsl.py` gets only the syntax check.
+
+```bash
+pip install -r requirements.txt pytest==8.3.3
+python -m pytest tests
+```
+
+## Container
+
+The `Dockerfile` builds an image with the Python stages only: the scripts in this repository and the packages in `requirements.txt` (Python 3.12.3). It does **not** contain FSL, CUDA or Slurm, so the steps that call FSL (`b0_correction.py`, `process_eddy.py`, `brain_extraction.py`, `reg_within_fsl.py`, `run_reg_mni.py`) run on the host with your own FSL installation. Use the image for DTI fitting (`run_dtifit_dipy.py`), QC (`run_final_qc.py`) and the HTML reports (`dti_qc.py`).
+
+```bash
+docker build -t dti-pipeline .
+
+# Mount your config.py, and the directories it refers to at the same path
+docker run --rm \
+  -v /path/to/config.py:/opt/dti/config.py:ro \
+  -v /path/to/data:/path/to/data \
+  dti-pipeline python run_dtifit_dipy.py SUBJECT_ID
+```
 
 ---
 
