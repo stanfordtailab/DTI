@@ -25,7 +25,7 @@ At present, the only distortion correction supported is **top-up correction**, w
 
 ## Requirements
 
-- **Python 3.12** and the package versions pinned in `requirements.txt`, including [DIPY](https://docs.dipy.org/stable/user_guide/installation): these are the versions the tests run against, taken from the Python environment bundled with FSL 6.0.7.16, plus DIPY. Install with `pip install -r requirements.txt`.
+- **Python 3.12** and the package versions pinned in `requirements.txt`: these are the versions the tests run against, taken from the Python environment bundled with FSL 6.0.7.16, plus DIPY 1.12.1. Install with `pip install -r requirements.txt`.
 - **Supplied by the user** (not included in this repository or its container):
   - [FSL](https://fsl.fmrib.ox.ac.uk/fsl/) 6.0.7.16 (`topup`, `eddy`, `bet`, `flirt`, `fslmerge`, `fslroi`)
   - **CUDA** and a GPU for `eddy_cuda10.2`, which `process_eddy.py` calls
