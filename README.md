@@ -6,6 +6,7 @@ https://stai.stanford.edu/dti-qc-sample/
 # Diffusion MRI Preprocessing Pipeline
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17503171.svg)](https://doi.org/10.5281/zenodo.17503171)
+[![CI](https://github.com/mhabbasiit/DTI/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/mhabbasiit/DTI/actions/workflows/ci.yml)
 
 Developed at the **Stanford Translational AI Lab (STAI)**  
 **Lead Developer:** Mohammad H. Abbasi, Gustavo Chau
@@ -40,6 +41,8 @@ Smoke tests check that every script compiles, that `dti_qc.py` prints `--help`, 
 pip install -r requirements.txt pytest==8.3.3
 python -m pytest tests
 ```
+
+GitHub Actions runs these tests and builds the Docker image on every push and pull request.
 
 ## Container
 
