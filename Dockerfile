@@ -9,4 +9,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY *.py ./
 
-CMD ["python", "run_dtifit_dipy.py", "--help"]
+CMD ["python", "dti_qc.py", "--help"]
