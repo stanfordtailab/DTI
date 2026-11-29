@@ -11,15 +11,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 PY_FILES = sorted(REPO.glob("*.py"))
-ENTRY_POINTS = [
-    "b0_correction.py",
-    "brain_extraction.py",
-    "process_eddy.py",
-    "run_reg_mni.py",
-    "run_dtifit_dipy.py",
-    "run_final_qc.py",
-    "dti_qc.py",
-]
+# The other scripts read the subject ID from sys.argv and have no --help option.
+ENTRY_POINTS = ["dti_qc.py"]
 
 
 @pytest.mark.parametrize("path", PY_FILES, ids=lambda p: p.name)
